@@ -1,0 +1,56 @@
+# Bibliotheksverwaltung
+
+Ein eigenständig entwickeltes Java-Projekt zur Verwaltung von Büchern, Lesern und Ausleihen.
+
+Ziel des Projekts ist es, meine Kenntnisse in der objektorientierten Programmierung zu vertiefen und weitere Java-Konzepte praktisch anzuwenden.
+
+## Entwicklungsstand
+
+Das Projekt befindet sich aktuell in Entwicklung.
+
+## Implementierte Funktionen
+
+- Verwaltung von Büchern und Lesern
+- Suche nach ISBN
+- Titelsuche unabhängig von Groß- und Kleinschreibung
+- Verhinderung doppelter ISBN-Einträge
+- Ausgabe des Bücherbestands
+- Klasse zur Modellierung von Ausleihen
+- Automatische Berechnung der Leihfrist (28 Tage)
+- Überprüfung der Überfälligkeit
+
+## Geplante Erweiterungen
+
+- [x] Grundklassen und objektorientierte Struktur
+- [x] Bibliotheksverwaltung und Suchfunktionen
+- [ ] Vollständiges Ausleih- und Rückgabesystem
+- [ ] Vererbung und Interfaces
+- [ ] Speicherung und Laden mittels CSV
+- [ ] Lambda-Ausdrücke und Stream-API
+- [ ] Automatisierte Tests mit JUnit 5
+- [ ] Interaktives Konsolenmenü
+
+## Technologien
+
+- Java
+- Eclipse IDE
+- Git und GitHub
+
+## Angewandte Programmierkonzepte
+
+- Objektorientierte Programmierung (OOP)
+- Kapselung
+- Collections und Generics
+- ArrayList
+- Schleifen und Kontrollstrukturen
+- LocalDate und Datumsberechnungen
+- Konstanten
+- Refactoring
+
+## Programm starten
+
+1. Repository herunterladen oder klonen.
+2. Projekt in Eclipse importieren.
+3. Main.java als Java Application ausführen.
+
+Aktuell werden die implementierten Funktionen durch manuelle Tests in der Main-Klasse überprüft.
