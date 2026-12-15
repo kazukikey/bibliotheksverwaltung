@@ -7,13 +7,14 @@ public class Bibliothek {
 	
 	private List<Buch> buecher;
 	private List<Leser> leser;
+	private List<Ausleihe> ausleihen;
 	
 	
 	
 	public Bibliothek() {
 		this.buecher = new ArrayList<>();
 		this.leser = new ArrayList<>();
-
+		this.ausleihen = new ArrayList<>();
 	}
 
 	public boolean buchHinzufuegen(Buch buch) {
@@ -60,6 +61,40 @@ public class Bibliothek {
 			System.out.println(buch);
 		}
 	}
+	
+	public Leser leserSuchenNachId(int id) {
+		for(Leser aktuellerLeser: this.leser) {
+			if(aktuellerLeser.getId() == id) {
+				return aktuellerLeser;
+			}
+		}
+		return null;
+	}
+	
+	public boolean ausleihen(String isbn, int leserId) {
+		Buch buch = buchSuchenNachIsbn(isbn);
+		Leser leser = leserSuchenNachId(leserId);
+		if(buch== null) {
+			return false;
+		}
+		
+		
+		if(leser == null) {
+			return false;
+		}
+		
+		if(buch.isVerfuegbar() == false) {
+			return false;
+		}
+		Ausleihe ausleihe = new Ausleihe(buch,leser);
+		ausleihen.add(ausleihe);
+		buch.setVerfuegbar(false);
+		
+		return true;
+	}
+	
+	
+	
 	
 	
 }

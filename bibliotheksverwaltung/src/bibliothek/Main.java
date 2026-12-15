@@ -4,10 +4,10 @@ public class Main {
 
 	public static void main(String[] args) {
 		
-		testeGrundklassen();
-		testeBibliothek();
-		testeAusleihe();
-		
+//		testeGrundklassen();
+//		testeBibliothek();
+//		testeAusleihe();
+		testeAusleihfunktion();
 		
 }
 	private static void testeGrundklassen() {
@@ -87,6 +87,31 @@ public class Main {
 		System.out.println(ausleihe.getFaelligkeitsdatum());
 		System.out.println(ausleihe.getRueckgabedatum());
 		System.out.println(ausleihe.istUeberfaellig());
+		
+	}
+	
+	private static void testeAusleihfunktion() {
+		System.out.println("=== Ausleihfunktion ===");
+		Buch buch1 = new Buch("Papertowns","John Green","3120-20X");
+		Buch buch2 = new Buch("it", "Steven Kings", "3213-20X");
+		Leser kaya = new Leser(1,"Kaya");
+		Leser leo = new Leser(2, "Leo");
+		
+		Bibliothek bibliothek = new Bibliothek();
+		bibliothek.buchHinzufuegen(buch1);
+		bibliothek.buchHinzufuegen(buch2);
+		bibliothek.leserHinzufuegen(leo);
+		bibliothek.leserHinzufuegen(kaya);
+		
+		
+		System.out.println(bibliothek.ausleihen("3120-20X",2));
+		System.out.println(buch1.isVerfuegbar());
+
+		System.out.println(bibliothek.ausleihen("3120-20X",2));
+		System.out.println(bibliothek.ausleihen("3213-20X",5));
+		System.out.println(bibliothek.ausleihen("3213-20X",1));
+		System.out.println(bibliothek.ausleihen("3222-20X",1));
+		
 		
 	}
 	
