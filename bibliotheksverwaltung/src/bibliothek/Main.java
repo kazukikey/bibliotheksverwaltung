@@ -7,8 +7,8 @@ public class Main {
 //		testeGrundklassen();
 //		testeBibliothek();
 //		testeAusleihe();
-		testeAusleihfunktion();
-		
+//		testeAusleihfunktion();
+		testeRueckgabefunktion();
 }
 	private static void testeGrundklassen() {
 		System.out.println("=== Grundklassen ===");
@@ -115,5 +115,47 @@ public class Main {
 		
 	}
 	
+	private static void testeRueckgabefunktion() {
+		System.out.println("=== Rueckgabefunktion ===");
+		Buch buch1 = new Buch("Papertowns","John Green","3120-20X");
+		Buch buch2 = new Buch("The Deal","Elle Kennedy", "2123-10X");
+		Buch buch3 = new Buch("it", "Steven Kings", "3213-20X");
+		Buch buch4 = new Buch("Papenburg","Meg Jones","3330-20X");
+		
+		Leser kaya = new Leser(1,"Kaya");
+		Leser leo = new Leser(2, "Leo");
+		
+		Bibliothek bibliothek = new Bibliothek();
+		
+		bibliothek.buchHinzufuegen(buch1);
+		bibliothek.buchHinzufuegen(buch2);
+		bibliothek.buchHinzufuegen(buch3);
+		bibliothek.buchHinzufuegen(buch4);
+		
+		bibliothek.leserHinzufuegen(leo);
+		bibliothek.leserHinzufuegen(kaya);
+		
+		System.out.println(bibliothek.ausleihen("3120-20X", 1));
+		System.out.println(bibliothek.ausleihen("2123-10X", 1));
+		System.out.println(bibliothek.ausleihen("3213-20X", 1));
+		
+		System.out.println(bibliothek.ausleihen("3330-20X", 1));
+
+		System.out.println(bibliothek.aktiveAusleihenZaehlen(1));
+		
+		System.out.println(bibliothek.zurueckgeben("3120-20X"));
+		
+		System.out.println(buch1.isVerfuegbar());
+		
+		System.out.println(bibliothek.zurueckgeben("3120-20X"));
+
+		System.out.println(bibliothek.aktiveAusleihenZaehlen(1));
+		
+		System.out.println(bibliothek.ausleihen("3330-20X", 1));
+		
+		System.out.println(bibliothek.zurueckgeben("1234"));
+		
+		System.out.println(bibliothek.ausleihen("3120-20X", 2));
+	}
 
 }

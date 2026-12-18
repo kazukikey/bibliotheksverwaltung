@@ -23,7 +23,7 @@ Das Projekt befindet sich aktuell in Entwicklung.
 
 - [x] Grundklassen und objektorientierte Struktur
 - [x] Bibliotheksverwaltung und Suchfunktionen
-- [ ] Vollständiges Ausleih- und Rückgabesystem
+- [x] Vollständiges Ausleih- und Rückgabesystem
 - [ ] Vererbung und Interfaces
 - [ ] Speicherung und Laden mittels CSV
 - [ ] Lambda-Ausdrücke und Stream-API

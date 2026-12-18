@@ -9,7 +9,8 @@ public class Bibliothek {
 	private List<Leser> leser;
 	private List<Ausleihe> ausleihen;
 	
-	
+	private static final int MAX_AUSLEIHEN = 3;
+
 	
 	public Bibliothek() {
 		this.buecher = new ArrayList<>();
@@ -72,6 +73,7 @@ public class Bibliothek {
 	}
 	
 	public boolean ausleihen(String isbn, int leserId) {
+		
 		Buch buch = buchSuchenNachIsbn(isbn);
 		Leser leser = leserSuchenNachId(leserId);
 		if(buch== null) {
@@ -86,11 +88,42 @@ public class Bibliothek {
 		if(buch.isVerfuegbar() == false) {
 			return false;
 		}
+		
+		if(aktiveAusleihenZaehlen(leser.getId()) >= MAX_AUSLEIHEN) {
+			return false;
+		}
+		
 		Ausleihe ausleihe = new Ausleihe(buch,leser);
 		ausleihen.add(ausleihe);
 		buch.setVerfuegbar(false);
 		
 		return true;
+	}
+	
+	public boolean zurueckgeben(String isbn) {
+		
+		
+		for(Ausleihe ausleihe : this.ausleihen) {
+			if(ausleihe.getBuch().getIsbn().equals(isbn) && ausleihe.getRueckgabedatum() == null) {
+				ausleihe.zurueckgeben();
+				
+				
+				
+				return true;
+			}
+			
+		}
+		return false;
+	}
+	
+	public int aktiveAusleihenZaehlen(int leserId) {
+		int zaehler = 0;
+		for (Ausleihe ausleihe : this.ausleihen) {
+			if(ausleihe.getLeser().getId() == leserId && ausleihe.getRueckgabedatum() == null) {
+				zaehler++;
+			}
+		}
+		return zaehler;
 	}
 	
 	

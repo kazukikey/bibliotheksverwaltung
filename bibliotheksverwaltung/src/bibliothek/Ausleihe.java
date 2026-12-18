@@ -46,6 +46,10 @@ public class Ausleihe {
 		return false;
 	}
 	
+	public void zurueckgeben() {
+		this.rueckgabedatum = LocalDate.now();
+		this.buch.setVerfuegbar(true);
+	}
 	
 	
 
